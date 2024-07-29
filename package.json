@@ -3,15 +3,15 @@
     "concurrently": "^8.2.2"
   },
   "scripts": {
-    "start": "node server/index.js",
+    "start": "node init && node server/index.js",
     "heroku-postbuild": "cd client && npm install && npm run build",
-    "build": "cd client && npm run build",
+    "build": "node init && cd client && npm run build",
     "test": "echo \"Error: no test specified\" && exit 1",
     "client": "cd client && npm start",
     "server": "cd server && npm start",
     "server_modules": "cd server && npm install",
     "client_modules": "cd client && npm install",
-    "dev": "concurrently \"npm run client\" \"npm run server\"",
+    "dev": "node init && concurrently \"npm run client\" \"npm run server\"",
     "prod": "concurrently \"npx serve\" \"npm run server\""
   },
   "dependencies": {
